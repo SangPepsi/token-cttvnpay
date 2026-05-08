@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kết quả token - VNPAY</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/vnpay-demo.css}">
+    <style>
+        .page-shell { max-width: 720px; margin: 0 auto; }
+        .card-elevated { border-radius: 14px; }
+        .section-title { font-weight: 600; }
+        .badge-soft { background: #e8f0ff; color: #0b4edb; }
+        .status-success { color: #0f9d58; font-weight: 600; }
+        .status-fail { color: #d93025; font-weight: 600; }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="vnpay-demo py-5">
+
+<div class="page-shell container">
+    <div class="text-center mb-4">
+        <h1 class="section-title mb-1">Kết quả giao dịch token</h1>
+        <p class="text-muted mb-0">Thông tin trả về từ VNPAY Token.</p>
+    </div>
+
+    <div class="card-elevated p-4">
+        <div class="text-center mb-3">
+            <img th:src="@{/vnpay-logo.png}" alt="VNPAY" style="width: 90px;">
+        </div>
+
+        <div th:if="${result != null}">
+            <div class="alert" th:classappend="${result.success} ? 'alert-success' : 'alert-danger'">
+                <span th:text="${result.message}"></span>
+            </div>
+
+            <div class="mb-3">
+                <span class="badge badge-soft">Signature</span>
+                <span th:class="${result.signatureValid} ? 'status-success' : 'status-fail'">
+                    <span th:text="${result.signatureValid} ? 'Hợp lệ' : 'Không hợp lệ'"></span>
+                </span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <tbody>
+                    <tr>
+                        <th>Mã giao dịch</th>
+                        <td th:text="${result.txnRef}"></td>
+                    </tr>
+                    <tr>
+                        <th>Response Code</th>
+                        <td th:text="${result.responseCode}"></td>
+                    </tr>
+                    <tr>
+                        <th>Transaction Status</th>
+                        <td th:text="${result.transactionStatus}"></td>
+                    </tr>
+                    <tr>
+                        <th>Token</th>
+                        <td th:text="${result.token}"></td>
+                    </tr>
+                    <tr>
+                        <th>Card Number</th>
+                        <td th:text="${result.cardNumber}"></td>
+                    </tr>
+                    <tr>
+                        <th>Transaction No</th>
+                        <td th:text="${result.transactionNo}"></td>
+                    </tr>
+                    <tr>
+                        <th>Pay Date</th>
+                        <td th:text="${result.payDate}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a th:href="@{/}" class="btn btn-outline-secondary w-100">Về menu chính</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
